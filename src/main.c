@@ -147,7 +147,12 @@ int main(int argc, char **argv)
                     break;
                 case SDLK_F9:
                     if (rec_active()) rec_stop();
-                    else rec_start(rom);
+                    else rec_start(rom, false);
+                    SDL_SetWindowTitle(win, rec_active() ? "nesemu - REC" : "nesemu");
+                    break;
+                case SDLK_F10:
+                    if (rec_active()) rec_stop();
+                    else rec_start(rom, true);
                     SDL_SetWindowTitle(win, rec_active() ? "nesemu - REC" : "nesemu");
                     break;
                 case SDLK_F11:

@@ -25,7 +25,13 @@ gitpush:
 	git commit -m "$(m)" || echo "Nothing to commit"
 	git push
 
-run:
+run1:
 	./nesemu "rom/Legend of Zelda, The/Legend of Zelda, The (USA) (Rev 1).nes"
+
+run2:
+	./nesemu "rom/Legend of Zelda, The/Zelda_NES_Sword_Beam_No_Heart_Requirement.nes"
+
+run3:
+	./nesemu "rom/Legend of Zelda, The/Zelda_Rev1_BouleDeFeu_Zora_experimental.nes"
 
 .PHONY: all clean

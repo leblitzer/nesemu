@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-bool rec_start(const char *rom);                 /* false si impossible */
+bool rec_start(const char *rom, bool shorts);                 /* false si impossible */
 void rec_push(const uint32_t *frame, const int16_t *audio, int n);
 void rec_stop(void);                             /* non bloquant */
 bool rec_active(void);
