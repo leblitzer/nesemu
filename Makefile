@@ -1,0 +1,28 @@
+CC      ?= gcc
+CFLAGS  ?= -O2 -std=c11 -Wall -Wextra
+CORE    = src/cpu.c src/ppu.c src/apu.c src/cart.c src/nes.c
+SDL_CFLAGS = $(shell sdl2-config --cflags)
+SDL_LIBS   = $(shell sdl2-config --libs)
+
+all: nesemu
+
+nesemu: $(CORE) src/main.c src/nes.h
+	$(CC) $(CFLAGS) $(SDL_CFLAGS) $(CORE) src/main.c -o $@ $(SDL_LIBS)
+
+testrom: $(CORE) tests/testrom.c src/nes.h
+	$(CC) $(CFLAGS) -Isrc $(CORE) tests/testrom.c -o $@
+
+nestest: $(CORE) tests/nestest.c src/nes.h
+	$(CC) $(CFLAGS) -Isrc $(CORE) tests/nestest.c -o $@
+
+clean:
+	rm -f nesemu testrom nestest
+
+gitpush:
+	echo "commit: $(m)"
+	git pull
+	git add .
+	git commit -m "$(m)" || echo "Nothing to commit"
+	git push
+
+.PHONY: all clean
