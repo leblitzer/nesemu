@@ -6,8 +6,8 @@ SDL_LIBS   = $(shell sdl2-config --libs)
 
 all: nesemu
 
-nesemu: $(CORE) src/main.c src/nes.h
-	$(CC) $(CFLAGS) $(SDL_CFLAGS) $(CORE) src/main.c -o $@ $(SDL_LIBS)
+nesemu: $(CORE) src/main.c src/rec.c src/rec.h src/nes.h
+	$(CC) $(CFLAGS) $(SDL_CFLAGS) $(CORE) src/main.c src/rec.c -o $@ $(SDL_LIBS)
 
 testrom: $(CORE) tests/testrom.c src/nes.h
 	$(CC) $(CFLAGS) -Isrc $(CORE) tests/testrom.c -o $@
@@ -24,5 +24,8 @@ gitpush:
 	git add .
 	git commit -m "$(m)" || echo "Nothing to commit"
 	git push
+
+run:
+	./nesemu "rom/Legend of Zelda, The/Legend of Zelda, The (USA) (Rev 1).nes"
 
 .PHONY: all clean

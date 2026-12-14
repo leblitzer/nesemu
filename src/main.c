@@ -4,6 +4,7 @@
 #include <string.h>
 #include <SDL.h>
 #include "nes.h"
+#include "rec.h"
 
 static SDL_GameController *pads[2];
 
@@ -144,6 +145,11 @@ int main(int argc, char **argv)
                 case SDLK_F8:
                     fprintf(stderr, nes_load_state(state) ? "état chargé\n" : "aucun état valide\n");
                     break;
+                case SDLK_F9:
+                    if (rec_active()) rec_stop();
+                    else rec_start(rom);
+                    SDL_SetWindowTitle(win, rec_active() ? "nesemu - REC" : "nesemu");
+                    break;
                 case SDLK_F11:
                     fullscreen = !fullscreen;
                     SDL_SetWindowFullscreen(win, fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
@@ -159,6 +165,7 @@ int main(int argc, char **argv)
             nes_frame();
             frame++;
             int n = apu_drain(buf, 4096);
+            rec_push(framebuffer, buf, n);
             /* on jette le son si la file dépasse ~100 ms (avance rapide) */
             if (audio && !fast && SDL_GetQueuedAudioSize(audio) < SAMPLE_RATE / 10 * sizeof *buf)
                 SDL_QueueAudio(audio, buf, n * sizeof *buf);
@@ -176,6 +183,7 @@ int main(int argc, char **argv)
         else if (next > now) SDL_Delay((Uint32)((next - now) * 1000));
     }
 
+    rec_shutdown();
     if (!cart_save_sram(sav)) fprintf(stderr, "impossible d'écrire %s\n", sav);
     for (int p = 0; p < 2; p++) if (pads[p]) SDL_GameControllerClose(pads[p]);
     if (audio) SDL_CloseAudioDevice(audio);

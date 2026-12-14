@@ -34,10 +34,18 @@ Le joueur 2 utilise une seconde manette.
 | F5 / F8 | sauvegarder / charger l'état (`jeu.nes.state`) |
 | Tab (maintenu) | avance rapide |
 | P / R | pause / reset |
+| F9 | démarrer / arrêter l'enregistrement (MP4 + WAV) |
 | F11 | plein écran |
 | Échap | quitter |
 
 La sauvegarde interne des cartouches à pile est écrite dans `jeu.nes.sav` à la fermeture.
+
+## Enregistrement
+
+Il faut ffmpeg (`sudo apt install ffmpeg`). F9 crée, à côté de la ROM, un `.mp4`
+(768x720, avec le son) et un `.wav` (son seul). L'encodage tourne hors de la
+boucle d'émulation ; sur une machine lente, des images sont répétées plutôt que
+de ralentir le jeu. La pause n'est pas enregistrée.
 
 ## Contenu
 
@@ -48,6 +56,7 @@ La sauvegarde interne des cartouches à pile est écrite dans `jeu.nes.sav` à l
   3 (CNROM), 4 (MMC3), 7 (AxROM), 11 (Color Dreams), 66 (GxROM)
 - `src/nes.c`  : mémoire, DMA, manettes, sauvegardes d'état
 - `src/main.c` : interface SDL2
+- `src/rec.c`  : enregistrement vidéo et son
 
 ## Tests
 
